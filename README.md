@@ -30,5 +30,3 @@ pytest
 
 ## Layout
 `main.py` UI · `onboarding.py` pipeline · `crawler.py` site reading · `prompts.py` templates · `llm.py` Claude calls · `roi.py` missed-call math · `storage.py` per-client folders
-
-Originally built for the Aminos contest (MIT license).
