@@ -1,0 +1,6 @@
+# Client data stays local: one folder per client, never committed
+clients/*
+!clients/.gitkeep
+__pycache__/
+.venv/
+.env
