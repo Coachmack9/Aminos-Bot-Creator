@@ -1,4 +1,6 @@
 """Claude API access. Credentials come from the environment (ANTHROPIC_API_KEY or `ant auth login`)."""
+import os
+
 import anthropic
 
 MODEL = "claude-opus-5-6"
@@ -12,7 +14,9 @@ class GenerationError(RuntimeError):
 def get_client():
     global _client
     if _client is None:
-        _client = anthropic.Anthropic()
+        # ONBOARDING_ANTHROPIC_KEY is for hosted sessions that reserve ANTHROPIC_API_KEY.
+        key = os.environ.get("ONBOARDING_ANTHROPIC_KEY") or None
+        _client = anthropic.Anthropic(api_key=key) if key else anthropic.Anthropic()
     return _client
 
 
