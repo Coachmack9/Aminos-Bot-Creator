@@ -1,39 +1,34 @@
-# 🤖 Chatbot Personality Creator
+# Client Onboarding Tool: AI Receptionist for Contractors
 
-An open-source project developed for the Aminos contest. This application allows you to create custom chatbot personalities in just **90 seconds**! Built exclusively for the Aminos community.
+Enter a contractor's website and a short intake. Get a ready-to-deploy AI receptionist package in about 90 seconds.
 
-## 🚀 Features
+## What you get (saved to `clients/<client-name>/`)
+- `agent_prompt.txt`: platform-neutral voice agent system prompt (paste into ElevenLabs, Vapi or any builder), with the FAQs appended
+- `faqs.txt`: 10 caller questions answered from the client's own site
+- `owner_summary.md`: one page for the owner: what the receptionist does, what missed calls cost them, what happens next
+- `brief.md`: the intake record
+- `site_pages.txt`: the pages found on the site
 
-- **Multilingual Support**: English and Italian.
-- **Customizable Prompts**: Generate personalized and standard prompts for your chatbot.
-- **Automated FAQ Generation**: Scrape website content to automatically create FAQs.
-- **Website Crawling**: Automatically fetch up to 500 links from your sitemap or crawl up to 100 pages if a sitemap isn't available.
-- **User-Friendly Interface**: Easy to use with placeholder examples and helpful instructions.
-- **Aminos Branding**: Integrated Aminos branding and information to enhance user experience.
+Every client gets its own folder. `clients/` is git-ignored, so client data is never committed.
 
-## 🎯 Purpose
+## What the prompt covers
+24/7 and after-hours answering, missed-call capture, appointment booking, trade-specific emergency handling (gas, carbon monoxide, flooding and so on go to 911 first, other urgent jobs go to your escalation number), clear boundaries (no quoting, no diagnosing), and difficult-call handling. Prices, hours and availability are never invented: anything missing becomes "a team member will confirm".
 
-- Collect more leads.
-- Increase your conversions.
-- Embrace the future of conversational marketing.
+## Run it
+```bash
+pip install -r requirements.txt
+ant auth login            # or: export ANTHROPIC_API_KEY=...
+streamlit run main.py
+```
+Uses `claude-opus-5-6`. That model needs 30-day data retention on your Anthropic account.
 
-## 🛠️ How to Use
+## Test it
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
 
-1. **Login**: Enter your username and OpenAI API key.
-   - Don't have an OpenAI API key? [Click here to learn how to create one.](https://platform.openai.com/account/api-keys)
-2. **Input Details**: Provide the assistant's name, company name, purpose, objective, personality, and website URLs.
-3. **Generate Prompts**: Click "Generate Prompt" to create custom and standard prompts.
-4. **Review and Edit**: Use the built-in editor to refine your prompts.
-5. **Download**: Save your customized prompts and FAQs for deployment.
+## Layout
+`main.py` UI · `onboarding.py` pipeline · `crawler.py` site reading · `prompts.py` templates · `llm.py` Claude calls · `roi.py` missed-call math · `storage.py` per-client folders
 
-## 🤝 Contributing
-
-We welcome contributions! Feel free to fork this repository and submit pull requests.
-
-## 📄 License
-
-This project is open-source and available under the [MIT License](LICENSE).
-
----
-
-Let's win this contest together! 🎉
+Originally built for the Aminos contest (MIT license).
